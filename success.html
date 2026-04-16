@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Verified | Air Nomads</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600;800&display=swap');
+        
+        :root {
+            --success-green: #22c55e;
+            --air-blue: #3b82f6;
+            --deep-space: #020617;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--deep-space);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .heading-font { font-family: 'Orbitron', sans-serif; }
+
+        .success-card {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            box-shadow: 0 0 60px rgba(34, 197, 94, 0.1);
+        }
+
+        .check-circle {
+            width: 100px;
+            height: 100px;
+            background: var(--success-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.5);
+            animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: var(--air-blue);
+            top: -10px;
+            border-radius: 2px;
+            animation: fall 4s linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); }
+        }
+
+        .receipt-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        .receipt-line:last-child { border-bottom: none; }
+
+        .rank-progress-bar {
+            height: 12px;
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .rank-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #cd7f32, #ffd700);
+            width: 35%;
+            box-shadow: 0 0 15px rgba(205, 127, 50, 0.5);
+        }
+
+        .btn-glow {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 25px rgba(59, 130, 246, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            box-shadow: 0 0 8px #22c55e;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="w-full py-8 px-12 flex justify-center border-b border-slate-900 bg-slate-950/50">
+        <div class="flex items-center gap-4">
+            <i class="fas fa-shield-check text-blue-500 text-2xl"></i>
+            <h1 class="heading-font text-xl font-black tracking-[0.3em]">SECURE CHECKOUT</h1>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center p-6 relative">
+        
+        <div class="confetti-piece" style="left: 10%; animation-delay: 0s; background: #22c55e;"></div>
+        <div class="confetti-piece" style="left: 30%; animation-delay: 1.5s; background: #3b82f6;"></div>
+        <div class="confetti-piece" style="left: 55%; animation-delay: 0.5s; background: #a855f7;"></div>
+        <div class="confetti-piece" style="left: 80%; animation-delay: 2.2s; background: #f59e0b;"></div>
+        <div class="confetti-piece" style="left: 95%; animation-delay: 1.1s; background: #ef4444;"></div>
+
+        <div class="max-w-2xl w-full">
+            <div class="success-card rounded-[3.5rem] p-12 text-center relative z-10 overflow-hidden">
+                
+                <div class="absolute -top-24 -left-24 w-64 h-64 bg-green-500/10 blur-[100px] rounded-full"></div>
+                
+                <div class="flex justify-center mb-10">
+                    <div class="check-circle">
+                        <i class="fas fa-check text-white text-5xl"></i>
+                    </div>
+                </div>
+
+                <h2 class="heading-font text-4xl font-black mb-4 italic tracking-tighter">FLIGHT SECURED</h2>
+                <p class="text-slate-400 text-lg mb-12">Your M-Pesa transaction has been verified. The flight coordinator at <span class="text-blue-400 font-bold">enan3575@gmail.com</span> has been notified.</p>
+
+                <div class="bg-slate-950/80 rounded-3xl p-8 mb-10 border border-slate-800 text-left">
+                    <h3 class="text-[10px] font-black uppercase text-slate-500 tracking-[0.3em] mb-6">Digital Receipt</h3>
+                    
+                    <div class="receipt-line">
+                        <span class="text-slate-500">Service Category</span>
+                        <span class="font-bold">Aerial Negotiation / Consulting</span>
+                    </div>
+                    <div class="receipt-line">
+                        <span class="text-slate-500">Transaction ID</span>
+                        <span class="font-mono text-xs text-blue-400">AN_MPESA_99X2810_KE</span>
+                    </div>
+                    <div class="receipt-line">
+                        <span class="text-slate-500">Status</span>
+                        <span class="flex items-center font-bold text-green-500">
+                            <span class="status-dot"></span> Completed
+                        </span>
+                    </div>
+                    <div class="receipt-line">
+                        <span class="text-slate-500 text-lg font-bold">Total Paid</span>
+                        <span class="text-2xl font-black text-white">$30.00</span>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-8 mb-12 border border-slate-700 shadow-inner">
+                    <div class="flex justify-between items-end mb-4">
+                        <div class="text-left">
+                            <p class="text-[10px] text-orange-500 font-black uppercase tracking-widest">Nomad Progression</p>
+                            <h4 class="heading-font text-xl font-bold">Bronze 1 Tier 🥉</h4>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-xs font-bold text-slate-400">350 / 1000 XP</p>
+                        </div>
+                    </div>
+                    
+                    <div class="rank-progress-bar mb-4">
+                        <div class="rank-fill"></div>
+                    </div>
+                    
+                    <p class="text-[9px] text-slate-500 uppercase tracking-[0.2em]">Unlock <span class="text-slate-300">Bronze 2</span> for a $2.00 flat discount on all future mapping flights.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <a href="index.html" class="btn-glow bg-white text-black p-6 rounded-2xl font-black heading-font text-sm uppercase tracking-widest flex items-center justify-center gap-3">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <button onclick="window.print()" class="btn-glow bg-slate-800 text-white p-6 rounded-2xl font-black heading-font text-sm uppercase tracking-widest flex items-center justify-center gap-3">
+                        <i class="fas fa-print"></i> Receipt
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="mt-12 space-y-6">
+                <div class="flex flex-col md:flex-row justify-center items-center gap-8 text-slate-600 text-[10px] font-bold uppercase tracking-widest">
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-lock"></i> SSL Encrypted
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-check-circle"></i> Safaricom Verified
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <i class="fas fa-user-shield"></i> PCI Compliant
+                    </div>
+                </div>
+
+                <div class="p-8 border border-slate-900 rounded-3xl text-center">
+                    <p class="text-[9px] text-slate-700 leading-loose uppercase tracking-widest">
+                        Legal Notice: This is an automated confirmation for services rendered by Air Nomads. No physical goods are shipped. All consulting and flight services are subject to local airspace regulations as defined by the KCAA. By completing this transaction, you agree to the terms of deployment provided in the booking phase.
+                    </p>
+                    <div class="mt-6 flex justify-center gap-4 text-slate-800">
+                        <i class="fas fa-code"></i>
+                        <span class="font-mono text-[8px]">AN_CORE_V2.0_DEPLOYED</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-12 border-t border-slate-900 text-center">
+        <p class="text-[10px] text-slate-800 font-black tracking-[1.5em] uppercase">Skyward Bound</p>
+    </footer>
+
+    <div class="hidden">
+        <p>Deployment log: Success_ID_9283-KE. User: Nomad_001. Location: Verified. Email: enan3575@gmail.com. M-Pesa STK Push: Confirmed. Duration logic: Applied. Air Nomads Security Protocol Alpha: Active. Final check complete.</p>
+    </div>
+
+</body>
+</html>
